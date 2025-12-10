@@ -1,0 +1,910 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Night Marketer | Shopify Web Design & Development Company</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --primary-green: #008060;
+            /* Shopify Green */
+            --accent-green: #9bf00b;
+            /* Neon/Bright Green for CTAs */
+            --dark-bg: #0b0c10;
+            --card-bg: #1f2833;
+            --text-light: #c5c6c7;
+            --text-white: #ffffff;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: var(--dark-bg);
+            color: var(--text-light);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* Navbar */
+        .navbar {
+            background-color: rgba(11, 12, 16, 0.95);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid #1f2833;
+        }
+
+        .navbar-brand {
+            font-weight: 700;
+            color: var(--text-white) !important;
+            font-size: 1.5rem;
+        }
+
+        .nav-link {
+            color: var(--text-light) !important;
+            font-weight: 500;
+            margin-left: 15px;
+            transition: 0.3s;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--accent-green) !important;
+        }
+
+        .btn-custom {
+            background-color: var(--accent-green);
+            color: var(--dark-bg);
+            font-weight: 700;
+            padding: 10px 25px;
+            border-radius: 5px;
+            border: none;
+            transition: 0.3s ease;
+        }
+
+        .btn-custom:hover {
+            background-color: #fff;
+            color: var(--primary-green);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero-section {
+            padding: 120px 0 80px;
+            background: linear-gradient(135deg, #0b0c10 0%, #1f2833 100%);
+        }
+
+        .hero-title {
+            font-size: 3.5rem;
+            font-weight: 800;
+            color: var(--text-white);
+            margin-bottom: 20px;
+            line-height: 1.2;
+            text-transform: uppercase;
+        }
+
+        .hero-subtitle {
+            font-size: 1.25rem;
+            margin-bottom: 30px;
+            max-width: 800px;
+        }
+
+        .trust-badge {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            padding: 8px 16px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            display: inline-flex;
+            align-items: center;
+            margin-right: 10px;
+            margin-bottom: 15px;
+        }
+
+        .trust-badge i {
+            margin-right: 8px;
+            color: var(--accent-green);
+        }
+
+        /* Stats Section */
+        .stats-section {
+            background-color: var(--card-bg);
+            padding: 60px 0;
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .stat-card h3 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-white);
+            margin-bottom: 5px;
+        }
+
+        .stat-card p {
+            font-size: 0.9rem;
+            margin: 0;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            color: var(--accent-green);
+        }
+
+        /* Section Headers */
+        .section-header {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-header h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: var(--text-white);
+            margin-bottom: 15px;
+        }
+
+        .section-header .line {
+            width: 80px;
+            height: 4px;
+            background-color: var(--accent-green);
+            margin: 0 auto;
+        }
+
+        /* Services Cards */
+        .service-card {
+            background-color: #161d25;
+            padding: 40px;
+            border-radius: 10px;
+            height: 100%;
+            transition: 0.3s;
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            border-color: var(--accent-green);
+        }
+
+        .service-icon {
+            font-size: 2.5rem;
+            color: var(--accent-green);
+            margin-bottom: 25px;
+        }
+
+        .service-card h4 {
+            color: var(--text-white);
+            margin-bottom: 15px;
+        }
+
+        .service-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .service-list li {
+            margin-bottom: 10px;
+            position: relative;
+            padding-left: 25px;
+            font-size: 0.95rem;
+        }
+
+        .service-list li::before {
+            content: "\f00c";
+            font-family: "Font Awesome 6 Free";
+            font-weight: 900;
+            color: var(--primary-green);
+            position: absolute;
+            left: 0;
+        }
+
+        /* Hover Effect for Grid Items */
+        .hover-effect {
+            transition: all 0.3s ease;
+        }
+
+        .hover-effect:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent-green) !important;
+            background-color: #2c353f !important;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Why Choose Us Table */
+        .comparison-table {
+            background-color: #161d25;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .table-dark {
+            background-color: #161d25;
+            margin-bottom: 0;
+            --bs-table-bg: #161d25;
+            --bs-table-border-color: #2c3e50;
+        }
+
+        .table-dark th {
+            background-color: var(--primary-green);
+            color: #fff;
+            padding: 20px;
+            font-size: 1.1rem;
+        }
+
+        .table-dark td {
+            padding: 20px;
+            vertical-align: middle;
+            color: var(--text-light);
+        }
+
+        .table-dark tr:hover td {
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        /* Process Steps */
+        .process-step {
+            position: relative;
+            padding: 30px;
+            border-left: 2px solid var(--accent-green);
+            margin-left: 20px;
+            margin-bottom: 30px;
+        }
+
+        .process-step::before {
+            content: "";
+            position: absolute;
+            left: -11px;
+            top: 30px;
+            width: 20px;
+            height: 20px;
+            background-color: var(--dark-bg);
+            border: 4px solid var(--accent-green);
+            border-radius: 50%;
+        }
+
+        .step-number {
+            color: var(--accent-green);
+            font-weight: 700;
+            text-transform: uppercase;
+            font-size: 0.9rem;
+            margin-bottom: 10px;
+            display: block;
+        }
+
+        /* FAQ */
+        .accordion-item {
+            background-color: #161d25;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            margin-bottom: 15px;
+            border-radius: 5px !important;
+        }
+
+        .accordion-button {
+            background-color: #161d25;
+            color: var(--text-white);
+            font-weight: 600;
+        }
+
+        .accordion-button:not(.collapsed) {
+            background-color: rgba(0, 128, 96, 0.2);
+            color: var(--accent-green);
+            box-shadow: none;
+        }
+
+        .accordion-button:focus {
+            box-shadow: none;
+        }
+
+        .accordion-body {
+            color: var(--text-light);
+            border-top: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        /* CTA Section */
+        .cta-section {
+            background: linear-gradient(rgba(0, 0, 0, 0.8), rgba(0, 0, 0, 0.8)), url('https://images.unsplash.com/photo-1556742049-0cfed4f7a07d?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80');
+            background-size: cover;
+            background-attachment: fixed;
+            padding: 100px 0;
+            text-align: center;
+        }
+
+        /* Footer */
+        footer {
+            background-color: #050608;
+            padding: 50px 0 20px;
+            font-size: 0.9rem;
+        }
+
+        .footer-links a {
+            color: var(--text-light);
+            text-decoration: none;
+            display: block;
+            margin-bottom: 10px;
+            transition: 0.3s;
+        }
+
+        .footer-links a:hover {
+            color: var(--accent-green);
+        }
+
+        .text-accent {
+            color: var(--accent-green);
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark fixed-top">
+        <div class="container">
+            <a class="navbar-brand" href="#">THE NIGHT MARKETER</a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item"><a class="nav-link active" href="#home">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#reasons">Why Shopify</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#process">Process</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#faq">FAQs</a></li>
+                    <li class="nav-item ps-3">
+                        <a href="#contact" class="btn btn-custom">Book Consultation</a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <section id="home" class="hero-section d-flex align-items-center">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-lg-7">
+                    <div class="mb-4">
+                        <span class="trust-badge"><i class="fab fa-shopify"></i> Official Shopify Partner</span>
+                        <span class="trust-badge"><i class="fas fa-sync"></i> Direct Loop Partner</span>
+                        <span class="trust-badge"><i class="fas fa-store"></i> 150+ Live Stores</span>
+                        <span class="trust-badge"><i class="fas fa-medal"></i> 10+ Years Experience</span>
+                    </div>
+                    <h1 class="hero-title">ACCELERATE YOUR D2C SCALE</h1>
+                    <p class="hero-subtitle">
+                        [cite_start]We build and optimize Shopify stores engineered to <span class="text-accent">sell
+                            more</span>, driving measurable growth for ambitious D2C brands[cite: 3].
+                    </p>
+                    <ul class="list-unstyled d-flex flex-column gap-2 mb-4 text-light">
+                        <li><i class="fas fa-check text-accent me-2"></i>Custom UX & UI</li>
+                        <li><i class="fas fa-check text-accent me-2"></i>Shopify Migration</li>
+                        <li><i class="fas fa-check text-accent me-2"></i>Development & Integrations</li>
+                    </ul>
+                    <div class="d-flex gap-3 flex-wrap">
+                        <a href="#contact" class="btn btn-custom btn-lg">Book a Free 30-Minute Consultation</a>
+                    </div>
+                </div>
+                <div class="col-lg-5 d-none d-lg-block text-center">
+                    <img src="https://cdn-icons-png.flaticon.com/512/4660/4660155.png" alt="Shopify Development"
+                        class="img-fluid"
+                        style="max-width: 80%; filter: drop-shadow(0 0 20px rgba(155, 240, 11, 0.2));">
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="stats-section">
+        <div class="container">
+            <div class="row text-center">
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <div class="stat-card">
+                        <h3 class="counter" data-target="150">0</h3>
+                        <p>Live Stores Launched</p>
+                    </div>
+                </div>
+                <div class="col-md-4 mb-4 mb-md-0">
+                    <div class="stat-card">
+                        <h3 class="counter" data-target="30">0</h3>
+                        <p>In-House Specialists</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="stat-card">
+                        <h3>$<span class="counter" data-target="56">0</span>M+</h3>
+                        <p>Client Revenue Generated</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="py-5">
+        <div class="container py-5">
+            <div class="section-header">
+                <h2>Conversion-First Solutions Built for D2C Growth</h2>
+                <div class="line"></div>
+                <p class="mt-3 text-muted">We support brands at every stage—from launch to scale—through strategic
+                    Shopify development and CRO-driven optimization.</p>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-code"></i></div>
+                        <h4>1. Custom Shopify Store Development</h4>
+                        <p>Crafted to reflect your brand's identity and built to convert. We focus on clean UX,
+                            performance, and functionality that support real business needs.</p>
+                        <ul class="service-list">
+                            <li>Custom Liquid themes & tailored design</li>
+                            <li>Mobile-first experience</li>
+                            <li>Advanced features like smart search & product filtering</li>
+                            <li>SEO-friendly structure from day one</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-chart-line"></i></div>
+                        <h4>2. CRO-Focused Store Optimization</h4>
+                        <p>Every page has a job: increase conversions and revenue. We use data-driven CRO principles to
+                            improve customer experience and maximize AOV.</p>
+                        <ul class="service-list">
+                            <li>Trust & social proof placement</li>
+                            <li>Low-friction checkout flows</li>
+                            <li>High-impact product page layouts & CTAs</li>
+                            <li>Mobile speed & UX (A/B testing & heatmaps)</li>
+                        </ul>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="service-card">
+                        <div class="service-icon"><i class="fas fa-cogs"></i></div>
+                        <h4>3. D2C Strategy & Ecosystem Optimization</h4>
+                        <p>Building more than a store—creating a system that increases LTV and retention.</p>
+                        <ul class="service-list">
+                            <li>Subscription setup (Recharge / Bold)</li>
+                            <li>Loyalty & referrals</li>
+                            <li>First-party data capture</li>
+                            <li>Custom bundle builders</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="reasons" class="py-5" style="background-color: #0b0c10;">
+        <div class="container py-5">
+            <div class="section-header">
+                <h2>Key reasons to choose Shopify for your eCommerce development</h2>
+                <div class="line"></div>
+            </div>
+
+            <div class="row g-4">
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 h-100 border border-secondary rounded hover-effect"
+                        style="background-color: #1f2833;">
+                        <div class="mb-3 text-accent fs-2"><i class="fas fa-desktop"></i></div>
+                        <h5 class="text-white">1. User-Friendly Interface</h5>
+                        <p class="text-light small mb-0">
+                            Shopify's intuitive dashboard makes store management simple, even for first-time sellers
+                            with no technical background. From updating products to processing orders, everything is
+                            accessible with just a few clicks.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 h-100 border border-secondary rounded hover-effect"
+                        style="background-color: #1f2833;">
+                        <div class="mb-3 text-accent fs-2"><i class="fas fa-chart-line"></i></div>
+                        <h5 class="text-white">2. Scalability Built for Every Stage</h5>
+                        <p class="text-light small mb-0">
+                            Whether you're launching a startup or scaling to a global enterprise, Shopify offers
+                            flexible plans and infrastructure that grow with you. Clients have scaled from small
+                            inventories to thousands of SKUs without switching.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 h-100 border border-secondary rounded hover-effect"
+                        style="background-color: #1f2833;">
+                        <div class="mb-3 text-accent fs-2"><i class="fas fa-palette"></i></div>
+                        <h5 class="text-white">3. Customizable Design & Branding</h5>
+                        <p class="text-light small mb-0">
+                            Shopify provides a wide range of beautiful, fully customizable themes. We design seamless,
+                            high-converting storefronts tailored to your brand identity—helping your business stand out.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 h-100 border border-secondary rounded hover-effect"
+                        style="background-color: #1f2833;">
+                        <div class="mb-3 text-accent fs-2"><i class="fas fa-shield-alt"></i></div>
+                        <h5 class="text-white">4. Advanced Security & Data Protection</h5>
+                        <p class="text-light small mb-0">
+                            Includes built-in SSL certification, PCI-DSS compliance, and robust fraud protection
+                            features. Your customers can shop with confidence, knowing their information is secure.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 h-100 border border-secondary rounded hover-effect"
+                        style="background-color: #1f2833;">
+                        <div class="mb-3 text-accent fs-2"><i class="far fa-credit-card"></i></div>
+                        <h5 class="text-white">5. Integrated Payment Processing</h5>
+                        <p class="text-light small mb-0">
+                            With Shopify Payments and easy integration with third-party gateways, accepting payments is
+                            effortless. Checkout is smooth and optimized for conversions.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 h-100 border border-secondary rounded hover-effect"
+                        style="background-color: #1f2833;">
+                        <div class="mb-3 text-accent fs-2"><i class="fas fa-mobile-alt"></i></div>
+                        <h5 class="text-white">6. Mobile-Optimized Shopping Experience</h5>
+                        <p class="text-light small mb-0">
+                            Every Shopify store is mobile-responsive by default, ensuring an exceptional shopping
+                            experience across every device—crucial in a world where most purchases are made on mobile.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 h-100 border border-secondary rounded hover-effect"
+                        style="background-color: #1f2833;">
+                        <div class="mb-3 text-accent fs-2"><i class="fas fa-search-dollar"></i></div>
+                        <h5 class="text-white">7. Powerful SEO & Marketing Tools</h5>
+                        <p class="text-light small mb-0">
+                            Built-in SEO features, customizable blog options, email marketing, and social integrations
+                            help boost visibility and drive organic traffic.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 h-100 border border-secondary rounded hover-effect"
+                        style="background-color: #1f2833;">
+                        <div class="mb-3 text-accent fs-2"><i class="fas fa-headset"></i></div>
+                        <h5 class="text-white">8. 24/7 Customer Support</h5>
+                        <p class="text-light small mb-0">
+                            Round-the-clock support via phone, email, and live chat means you're never left
+                            stuck—whether solving a technical issue or needing guidance.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="col-lg-4 col-md-6">
+                    <div class="p-4 h-100 border border-secondary rounded hover-effect"
+                        style="background-color: #1f2833;">
+                        <div class="mb-3 text-accent fs-2"><i class="fas fa-plug"></i></div>
+                        <h5 class="text-white">9. Seamless Platform Integrations</h5>
+                        <p class="text-light small mb-0">
+                            Expand your reach effortlessly with integrations to Amazon, eBay, Google Shopping, Facebook,
+                            Instagram, and more—all within your Shopify dashboard.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="py-5 bg-darker">
+        <div class="container">
+            <div class="section-header">
+                <h2>Why Leading D2C Brands Choose Us</h2>
+                <div class="line"></div>
+                <p class="mt-3 text-muted">We build high-performance eCommerce systems engineered to scale and succeed.
+                </p>
+            </div>
+            <div class="table-responsive comparison-table">
+                <table class="table table-dark table-striped">
+                    <thead>
+                        <tr>
+                            <th scope="col">Partnership & Expertise</th>
+                            <th scope="col">Differentiators</th>
+                            <th scope="col">Results</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="fw-bold text-white"><i class="fas fa-sync text-success me-2"></i>Direct Loop
+                                Returns Partner</td>
+                            <td>Seamless integration to turn returns into revenue.</td>
+                            <td>450+ Happy Clients Globally</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold text-white"><i class="fas fa-store text-success me-2"></i>150+ Live
+                                Stores</td>
+                            <td>Proven track record across diverse industries.</td>
+                            <td>10+ Years of eCommerce Excellence (Since 2015)</td>
+                        </tr>
+                        <tr>
+                            <td class="fw-bold text-white"><i class="fas fa-users text-success me-2"></i>In-House CRO
+                                Experts</td>
+                            <td>Data, not guesswork, backs design decisions.</td>
+                            <td>30+ Specialists (No Outsourcing)</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="process" class="py-5">
+        <div class="container py-5">
+            <div class="section-header">
+                <h2>Our Proven Process: From Vision to Victory</h2>
+                <div class="line"></div>
+                <p class="mt-3 text-muted">We follow a structured six-step process designed to deliver exceptional
+                    results and optimize performance.</p>
+            </div>
+            <div class="row">
+                <div class="col-lg-6 mb-4">
+                    <div class="process-step">
+                        <span class="step-number">Phase 1</span>
+                        <h4 class="text-white">Discovery & Strategic Planning</h4>
+                        <p>We start with in-depth business analysis, evaluating your goals, audience, and competitive
+                            landscape. This phase establishes clear success metrics and a technical roadmap.</p>
+                    </div>
+                    <div class="process-step">
+                        <span class="step-number">Phase 2</span>
+                        <h4 class="text-white">Design & User Experience</h4>
+                        <p>We craft brand-consistent, mobile-first designs grounded in user experience principles.
+                            Interactive prototypes allow you to visualize the customer journey before development.</p>
+                    </div>
+                    <div class="process-step">
+                        <span class="step-number">Phase 3</span>
+                        <h4 class="text-white">Development & Integration</h4>
+                        <p>Certified developers implement clean, maintainable code (typically in Liquid), integrating
+                            necessary third-party apps, payment gateways, and shipping solutions.</p>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="process-step">
+                        <span class="step-number">Phase 4</span>
+                        <h4 class="text-white">Conversion Optimization & Pre-Launch QA</h4>
+                        <p>Before launch, we perform comprehensive QA and a CRO audit. This includes optimizing site
+                            speed (targeting <3 seconds), ensuring mobile responsiveness, and functional testing.</p>
+                    </div>
+                    <div class="process-step">
+                        <span class="step-number">Phase 5</span>
+                        <h4 class="text-white">Launch & Post-Launch Support</h4>
+                        <p>We execute a coordinated, zero-downtime launch. After launch, we monitor site performance and
+                            provide 30-60 days of dedicated technical support to ensure smooth operation.</p>
+                    </div>
+                    <div class="process-step">
+                        <span class="step-number">Phase 6</span>
+                        <h4 class="text-white">Growth & Continuous Optimization</h4>
+                        <p>High-performing stores continually evolve. We establish A/B testing and analytics programs to
+                            iteratively improve user experience, conversion rates, and revenue.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="faq" class="py-5 bg-darker">
+        <div class="container py-5">
+            <div class="section-header">
+                <h2>Frequently Asked Questions (FAQs)</h2>
+                <div class="line"></div>
+            </div>
+            <div class="row justify-content-center">
+                <div class="col-lg-9">
+                    <div class="accordion" id="faqAccordion">
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseOne">
+                                    How much does Shopify development with a CRO focus cost?
+                                </button>
+                            </h2>
+                            <div id="collapseOne" class="accordion-collapse collapse show"
+                                data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Our projects start from $3,500 for theme customization and range up to $50,000+ for
+                                    enterprise custom builds. Most high-growth D2C brands invest $8,000 - $15,000 for a
+                                    professional custom build and optimization that provides a significant Return on
+                                    Investment (ROI). We provide a transparent quote after a complimentary discovery
+                                    call.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseTwo">
+                                    How long does it take to launch a new store?
+                                </button>
+                            </h2>
+                            <div id="collapseTwo" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Timelines vary based on complexity: simple theme customization takes 3-4 weeks,
+                                    professional custom builds take 6-8 weeks, and complex enterprise solutions
+                                    typically require 8-12 weeks. The speed of content and revision feedback from your
+                                    side also plays a crucial role.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseThree">
+                                    What is the role of CRO in my Shopify build?
+                                </button>
+                            </h2>
+                            <div id="collapseThree" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    For us, CRO is non-negotiable. We don't just add CRO features; our developers and
+                                    designers think in terms of conversions from Phase 1, engineering elements like
+                                    trust signals, checkout flow, and mobile experience to maximize your revenue per
+                                    visitor.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseFour">
+                                    Do you work with existing Shopify stores?
+                                </button>
+                            </h2>
+                            <div id="collapseFour" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Absolutely! We audit your current store, identify friction points and optimization
+                                    gaps, and implement changes that frequently result in 50-150% conversion rate
+                                    improvements within 90 days. About 40% of our clients come to us for CRO
+                                    optimization and redesigns.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseFive">
+                                    How do you handle integrations like Loop?
+                                </button>
+                            </h2>
+                            <div id="collapseFive" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    As a Direct Loop Returns Partner, we handle the complete implementation, custom
+                                    workflow configuration, and ongoing optimization to ensure your returns process not
+                                    only satisfies customers but actively drives instant exchanges and retains revenue.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseSix">
+                                    Can you help with my industry (Food, Juice, Fashion)?
+                                </button>
+                            </h2>
+                            <div id="collapseSix" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    Yes. We have a robust portfolio with multiple success stories across Food & Beverage
+                                    (handling subscriptions, age-verification), Fashion & Apparel (size guides,
+                                    high-traffic optimization), and other complex D2C markets. We apply
+                                    industry-specific best practices to your project.
+                                </div>
+                            </div>
+                        </div>
+                        <div class="accordion-item">
+                            <h2 class="accordion-header">
+                                <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse"
+                                    data-bs-target="#collapseSeven">
+                                    What's included in post-launch support?
+                                </button>
+                            </h2>
+                            <div id="collapseSeven" class="accordion-collapse collapse" data-bs-parent="#faqAccordion">
+                                <div class="accordion-body">
+                                    All packages include 30-90 days of post-launch technical support (bug fixes, minor
+                                    adjustments). For ongoing growth, we offer a monthly optimization retainer starting
+                                    at $1,500/month for continuous A/B testing, feature enhancements, and priority
+                                    support.
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="cta-section">
+        <div class="container">
+            <h2 class="text-white mb-4 fw-bold">Ready to Accelerate Your D2C Growth?</h2>
+            <p class="lead text-white mb-5">Get a Free Store Audit. Receive Custom CRO Strategy Recommendations.</p>
+            <form class="row justify-content-center g-3" style="max-width: 600px; margin: 0 auto;">
+                <div class="col-md-8">
+                    <input type="email" class="form-control form-control-lg" placeholder="Enter your email address">
+                </div>
+                <div class="col-md-4">
+                    <button type="submit" class="btn btn-custom btn-lg w-100">Schedule Call</button>
+                </div>
+            </form>
+            <div class="mt-4 text-white">
+                <p><i class="fas fa-envelope me-2"></i> info@thenightmarketer.com &nbsp;&nbsp;|&nbsp;&nbsp; <i
+                        class="fas fa-phone me-2"></i> +91-9717884659</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="row">
+                <div class="col-md-4 mb-4">
+                    <h5 class="text-white mb-3">THE NIGHT MARKETER</h5>
+                    <p class="text-muted">We build high-performance eCommerce systems engineered to scale and succeed.
+                    </p>
+                </div>
+                <div class="col-md-3 mb-4">
+                    <h6 class="text-accent mb-3">Industries We Excel In</h6>
+                    <ul class="list-unstyled text-muted small">
+                        <li>Fashion & Apparel (Johnpride, Thetribekids...)</li>
+                        <li>FMCG (Eatfyb, Ruchoks...)</li>
+                        <li>Beauty & Drinks (Coffeeza Coffee, Nutriseed...)</li>
+                        <li>Tech (Wiscon, Goboult...)</li>
+                    </ul>
+                </div>
+                <div class="col-md-5 mb-4 text-md-end">
+                    <h6 class="text-accent mb-3">Contact Us Today</h6>
+                    <p class="text-muted">
+                        Email Us: info@thenightmarketer.com<br>
+                        Call Directly: +91-9717884659
+                    </p>
+                </div>
+            </div>
+            <hr style="border-color: rgba(255,255,255,0.1);">
+            <div class="text-center text-muted">
+                <small>&copy; 2025 The Night Marketer. All rights reserved.</small>
+            </div>
+        </div>
+    </footer>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <script>
+        const counters = document.querySelectorAll('.counter');
+        const speed = 200;
+
+        const animateCounters = () => {
+            counters.forEach(counter => {
+                const updateCount = () => {
+                    const target = +counter.getAttribute('data-target');
+                    const count = +counter.innerText;
+                    const inc = target / speed;
+
+                    if (count < target) {
+                        counter.innerText = Math.ceil(count + inc);
+                        setTimeout(updateCount, 20);
+                    } else {
+                        counter.innerText = target;
+                    }
+                };
+                updateCount();
+            });
+        };
+
+        let animated = false;
+        const statsSection = document.querySelector('.stats-section');
+
+        window.addEventListener('scroll', () => {
+            if (!statsSection) return;
+            const sectionPos = statsSection.getBoundingClientRect().top;
+            const screenPos = window.innerHeight / 1.3;
+
+            if (sectionPos < screenPos && !animated) {
+                animateCounters();
+                animated = true;
+            }
+        });
+    </script>
+</body>
+
+</html>
